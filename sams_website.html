@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SAMS – Student Attendance Management System</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f4f3ff;--cd:#fff;--tx:#1e1b4b;--mu:#6b7280;--pr:#2563eb;--lp:#ede9fe;--bd:#e5e7eb;--ok:#15803d;--okb:#dcfce7;--bad:#b91c1c;--badb:#fee2e2;--wr:#92400e;--wrb:#fef3c7;--sb:#1e3a8a;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12112a;--cd:#1c1b3a;--tx:#ece9ff;--mu:#a1a1c4;--pr:#60a5fa;--lp:#2d2a5a;--bd:#34325e;--ok:#86efac;--okb:#14391f;--bad:#fca5a5;--badb:#451a1a;--wr:#fcd34d;--wrb:#41310d;--sb:#0f172a;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+.shell{display:flex;min-height:100vh}
+aside{width:230px;background:var(--sb);color:#fff;padding:16px 10px;position:fixed;top:0;bottom:0;left:0;overflow:auto;z-index:20;transition:transform .2s}
+aside h2{font-size:17px;margin:4px 10px 16px}aside small{display:block;opacity:.7;font-weight:400;font-size:12px}
+.nv{display:flex;gap:10px;width:100%;padding:10px 12px;border:0;background:none;color:#dbe4ff;border-radius:10px;font:inherit;cursor:pointer;text-align:left}
+.nv:hover{background:#ffffff1a}.nv.on{background:#fff;color:#1e3a8a;font-weight:600}
+main{margin-left:230px;flex:1;min-width:0}
+header{display:flex;align-items:center;gap:10px;padding:12px 20px;background:var(--cd);border-bottom:1px solid var(--bd);position:sticky;top:0;z-index:10}
+header h1{font-size:18px;margin:0;flex:1}#mb{display:none}
+.pg{padding:20px;max-width:1200px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:16px}
+.card h3{margin:0 0 12px;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.st{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;border-top:4px solid var(--pr)}
+.st b{display:block;font-size:24px}.st span{color:var(--mu);font-size:13px}.st.p{border-top-color:#8b5cf6}
+.ov{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--bd);white-space:nowrap}th{background:var(--lp);font-weight:600}
+.bg{padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;display:inline-block}
+.Eligible,.P{background:var(--okb);color:var(--ok)}.Shortage,.A{background:var(--badb);color:var(--bad)}.NoClasses{background:var(--wrb);color:var(--wr)}
+.bar{height:8px;background:var(--lp);border-radius:9px;min-width:70px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}.bar i.lo{background:#dc2626}
+button.b,.b{background:var(--pr);color:#fff;border:0;border-radius:9px;padding:8px 14px;font:inherit;cursor:pointer}
+.b.s{background:var(--lp);color:var(--tx)}.b.d{background:var(--bad);color:#fff}.b.z{padding:4px 10px;font-size:13px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--tx);max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:12px}.row label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:3px}
+.tg{display:inline-flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden}.tg button{border:0;padding:6px 14px;background:var(--cd);color:var(--tx);cursor:pointer;font:inherit}
+.tg button.P.on{background:#16a34a;color:#fff}.tg button.A.on{background:#dc2626;color:#fff}
+.msg{padding:10px 14px;border-radius:10px;margin-bottom:12px;background:var(--lp)}.msg.e{background:var(--badb);color:var(--bad)}.msg.o{background:var(--okb);color:var(--ok)}
+.mod{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}.mod>div{background:var(--cd);border-radius:14px;padding:20px;width:100%;max-width:420px;max-height:90vh;overflow:auto}
+.mod label{display:block;font-size:13px;color:var(--mu);margin-top:10px}.mod input,.mod select{width:100%}
+.lg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#2563eb,#8b5cf6)}
+.lg .card{width:100%;max-width:400px}.lg input{width:100%;margin:4px 0 12px}
+.tr{display:flex;align-items:end;gap:6px;height:130px}.tr div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:10px;color:var(--mu);height:100%}.tr i{width:100%;background:var(--pr);border-radius:5px 5px 0 0;min-height:2px}
+@media(max-width:800px){aside{transform:translateX(-100%)}aside.open{transform:none}main{margin-left:0}#mb{display:block}.pg{padding:12px}}
+</style></head><body><div id="app"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function sha256(m){const K=[];for(let i=2,n=0;n<64;i++){let p=1;for(let j=2;j*j<=i;j++)if(i%j==0){p=0;break}if(p){K[n++]=(Math.pow(i,1/3)%1)*4294967296|0}}
+let h=[],q=0;for(let i=2;q<8;i++){let p=1;for(let j=2;j*j<=i;j++)if(i%j==0){p=0;break}if(p)h[q++]=(Math.sqrt(i)%1)*4294967296|0}
+const b=[...unescape(encodeURIComponent(m))].map(c=>c.charCodeAt(0)),l=b.length*8;b.push(128);while(b.length%64!=56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:(l>>>(i*8))&255);
+const r=(x,n)=>(x>>>n)|(x<<(32-n));
+for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<16;i++)w[i]=(b[o+4*i]<<24)|(b[o+4*i+1]<<16)|(b[o+4*i+2]<<8)|b[o+4*i+3];
+for(let i=16;i<64;i++){const a=r(w[i-15],7)^r(w[i-15],18)^(w[i-15]>>>3),c=r(w[i-2],17)^r(w[i-2],19)^(w[i-2]>>>10);w[i]=(w[i-16]+a+w[i-7]+c)|0}
+let [a,c,d,e,f,g,k,z]=h;for(let i=0;i<64;i++){const t1=(z+(r(f,6)^r(f,11)^r(f,25))+((f&g)^(~f&k))+K[i]+w[i])|0,t2=((r(a,2)^r(a,13)^r(a,22))+((a&c)^(a&d)^(c&d)))|0;z=k;k=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0}
+h=[h[0]+a,h[1]+c,h[2]+d,h[3]+e,h[4]+f,h[5]+g,h[6]+k,h[7]+z].map(x=>x|0)}
+return h.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const H=async s=>{try{if(globalThis.crypto&&crypto.subtle)return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){}return sha256(s)};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(new Date());let DB,SES=null,PAGE='',MSG=null,DL=null,MODAL='';
+const M={aid:'',date:TODAY,mk:{}},R={type:'student',from:'',to:'',sec:'',sub:''},HF={sub:''},SQ={q:''};
+const save=()=>{try{localStorage.setItem('sams_db',JSON.stringify(DB))}catch(e){}};
+const SUB=i=>DB.subjects.find(x=>x.id===i),SEC=i=>DB.sections.find(x=>x.id===i),FAC=i=>DB.faculty.find(x=>x.id===i),STU=i=>DB.students.find(x=>x.id===i);
+const ASG=()=>DB.assignments;
+async function seed(){
+ const D={n:0,users:[],students:[],faculty:[],sections:[],subjects:[],assignments:[],attendance:[],settings:{min:75}},id=()=>++D.n;
+ const U=async(u,p,r)=>{const salt=Math.random().toString(36).slice(2),x={id:id(),username:u,salt,hash:await H(salt+p),role:r,active:1};D.users.push(x);return x.id};
+ await U('admin','admin123','admin');await U('hod','hod123','hod');
+ const secs=['CSE-A','CSE-B'].map(name=>{const s={id:id(),name,year:'2nd Year'};D.sections.push(s);return s.id});
+ const subs=[['CS201','Data Structures'],['CS202','Database Systems'],['CS203','Operating Systems'],['CS204','Software Engineering']].map(([code,name])=>{const s={id:id(),code,name};D.subjects.push(s);return s.id});
+ const fac=[];let k=1;for(const name of ['Dr. Anita Rao','Prof. Kiran Sharma','Ms. Divya Iyer']){const f={id:id(),user_id:await U('fac'+k++,'faculty123','faculty'),name,dept:'CSE',active:1};D.faculty.push(f);fac.push(f.id)}
+ secs.forEach((s,i)=>subs.forEach((b,j)=>D.assignments.push({id:id(),faculty_id:fac[(i+j)%3],subject_id:b,section_id:s})));
+ const names=['Aarav Mehta','Diya Nair','Rohan Gupta','Sneha Reddy','Kabir Singh','Ananya Das','Vihaan Patel','Ishita Roy','Arjun Menon','Meera Joshi','Aditya Kulkarni','Riya Kapoor'];
+ for(let i=0;i<12;i++)D.students.push({id:id(),user_id:await U(String(1001+i),'student123','student'),roll:String(1001+i),name:names[i],email:names[i].split(' ')[0].toLowerCase()+'@college.edu',section_id:secs[i<6?0:1],active:1});
+ let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+ const dates=[];for(let d=new Date(),n=0;n<12;){d.setDate(d.getDate()-1);if(d.getDay()%6){dates.push(iso(d));n++}}dates.reverse();
+ const held={};D.assignments.forEach(a=>dates.forEach(t=>held[a.id+t]=rnd()>.15));
+ D.students.forEach(s=>{const p=.5+rnd()*.48;D.assignments.filter(a=>a.section_id===s.section_id).forEach(a=>dates.forEach(t=>held[a.id+t]&&D.attendance.push({id:id(),student_id:s.id,assign_id:a.id,date:t,status:rnd()<p?'P':'A'})))});
+ return D}
+function calc(rows){const c=rows.length,a=rows.filter(r=>r.status==='P').length,p=c?a/c*100:0;return{c,a,ab:c-a,p,st:c?(p>=DB.settings.min?'Eligible':'Shortage'):'No Classes'}}
+const inR=(r,f,t)=>(!f||r.date>=f)&&(!t||r.date<=t);
+const bd=s=>`<span class="bg ${s.replace(' ','')}">${s}</span>`,bar=p=>`<div class="bar"><i class="${p<DB.settings.min?'lo':''}" style="width:${p.toFixed(0)}%"></i></div>`,pc=x=>x.c?x.p.toFixed(1)+'%':'—';
+const me=()=>SES&&DB.users.find(u=>u.id===SES.uid&&u.active);
+const T=(h,rows)=>`<div class="ov"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.length?rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${h.length}">No data</td></tr>`}</table></div>`;
+const cards=l=>`<div class="grid">${l.map(([a,b,c])=>`<div class="st ${c||''}"><span>${a}</span><b>${b}</b></div>`).join('')}</div>`;
+/* ---------- auth ---------- */
+async function login(){const u=$('#u').value.trim(),p=$('#p').value;if(!u||!p)return fail('Enter username and password.');
+ const x=DB.users.find(y=>y.username===u&&y.active);if(!x||await H(x.salt+p)!==x.hash)return fail('Invalid credentials or inactive account.');
+ SES={uid:x.id,t:Date.now()};try{sessionStorage.setItem('sams_ses',JSON.stringify(SES))}catch(e){}PAGE=NAV[x.role][0][0];MSG=null;render()}
+function fail(m){MSG=['e',m];render()}
+function logout(){SES=null;try{sessionStorage.removeItem('sams_ses')}catch(e){}MSG=null;render()}
+function loginView(){return`<div class="lg"><div class="card"><h2 style="margin-top:0">🎓 SAMS</h2><p style="color:var(--mu);margin-top:-8px">Student Attendance Management System</p>${MSG?`<div class="msg e">${esc(MSG[1])}</div>`:''}
+<label>Username</label><input id="u" autocomplete="username"><label>Password</label><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')login()"><button class="b" style="width:100%" onclick="login()">Sign in</button>
+<p style="font-size:12px;color:var(--mu)">Demo logins — admin / admin123 · hod / hod123 · fac1 / faculty123 · 1001 / student123</p></div></div>`}
+/* ---------- nav ---------- */
+const NAV={student:[['dash','Dashboard','📊'],['profile','My Profile','👤'],['hist','History','🕘']],
+faculty:[['mark','Mark Attendance','✅'],['rep','Reports','📄']],
+hod:[['ov','Department','🏛️'],['low','Low Attendance','⚠️'],['rep','Reports','📄']],
+admin:[['dash','Overview','📊'],['stu','Students','🎓'],['fac','Faculty','🧑‍🏫'],['sub','Subjects','📚'],['sec','Classes & Sections','🏫'],['asg','Assignments','🔗'],['set','Settings','⚙️'],['rep','Reports','📄']]};
+const TITLE={student:'Student',faculty:'Faculty',hod:'Head of Department',admin:'Administrator'};
+function render(){const root=$('#app');
+ try{if(!SES){const s=sessionStorage.getItem('sams_ses');if(s)SES=JSON.parse(s)}}catch(e){}
+ if(SES&&Date.now()-SES.t>18e5){SES=null;MSG=['e','Session expired. Please sign in again.']}
+ const u=me();if(!u){SES=null;root.innerHTML=loginView();return}
+ SES.t=Date.now();if(!NAV[u.role].some(n=>n[0]===PAGE))PAGE=NAV[u.role][0][0];
+ const nm=nameOf(u),V=VIEWS[u.role][PAGE];
+ root.innerHTML=`<div class="shell"><aside id="sb"><h2>🎓 SAMS<small>${TITLE[u.role]} portal</small></h2>${NAV[u.role].map(n=>`<button class="nv ${n[0]===PAGE?'on':''}" onclick="go('${n[0]}')"><span>${n[2]}</span>${n[1]}</button>`).join('')}</aside>
+ <main><header><button class="b s" id="mb" onclick="$('#sb').classList.toggle('open')">☰</button><h1>${NAV[u.role].find(n=>n[0]===PAGE)[1]}</h1><span style="color:var(--mu);font-size:13px">${esc(nm)}</span><button class="b s z" onclick="logout()">Logout</button></header>
+ <section class="pg">${MSG?`<div class="msg ${MSG[0]}">${esc(MSG[1])}</div>`:''}${V()}</section></main></div>${MODAL}`;MSG=null}
+const nameOf=u=>u.role==='student'?STU0(u).name:u.role==='faculty'?DB.faculty.find(f=>f.user_id===u.id).name:u.role==='hod'?'HOD':'Administrator';
+const STU0=u=>DB.students.find(s=>s.user_id===u.id);
+function go(p){PAGE=p;MODAL='';render()}
+const note=(t,m)=>{MSG=[t,m];render()};
+/* ---------- student ---------- */
+const subjRows=(sid,f,t)=>{const s=STU(sid);return ASG().filter(a=>a.section_id===s.section_id).map(a=>({asg:a,...calc(DB.attendance.filter(r=>r.student_id===sid&&r.assign_id===a.id&&inR(r,f,t)))}))};
+function sDash(){const s=STU0(me()),rows=subjRows(s.id),o=calc(DB.attendance.filter(r=>r.student_id===s.id));
+ return cards([['Overall attendance',pc(o)],['Classes conducted',o.c],['Attended',o.a],['Absent',o.ab],['Status',bd(o.st),'p']])+
+ `<div class="card"><h3>Subject-wise attendance</h3>${T(['Code','Subject','Faculty','Conducted','Attended','Absent','%','Progress','Status'],rows.map(r=>{const sb=SUB(r.asg.subject_id);return[sb.code,esc(sb.name),esc(FAC(r.asg.faculty_id).name),r.c,r.a,r.ab,pc(r),bar(r.p),bd(r.st)]}))}
+ <p style="color:var(--mu);font-size:13px">Minimum required: ${DB.settings.min}%</p></div>`}
+function sProfile(){const s=STU0(me());return`<div class="card"><h3>${esc(s.name)}</h3>${T(['Field','Value'],[['Roll number',esc(s.roll)],['Email',esc(s.email)],['Class / Section',esc(SEC(s.section_id).name+' · '+SEC(s.section_id).year)],['Username',esc(me().username)],['Account',s.active?'Active':'Inactive']])}</div>`}
+function sHist(){const s=STU0(me());let l=DB.attendance.filter(r=>r.student_id===s.id&&(!HF.sub||String(r.assign_id)===HF.sub)).sort((a,b)=>b.date.localeCompare(a.date));
+ return`<div class="card"><div class="row"><label>Subject<select onchange="HF.sub=this.value;render()"><option value="">All subjects</option>${ASG().filter(a=>a.section_id===s.section_id).map(a=>`<option value="${a.id}" ${HF.sub==a.id?'selected':''}>${esc(SUB(a.subject_id).name)}</option>`).join('')}</select></label></div>
+ ${T(['Date','Subject','Status'],l.map(r=>[r.date,esc(SUB(ASG().find(a=>a.id===r.assign_id).subject_id).name),`<span class="bg ${r.status}">${r.status==='P'?'Present':'Absent'}</span>`]))}</div>`}
+/* ---------- faculty ---------- */
+const myF=()=>DB.faculty.find(f=>f.user_id===me().id);
+const aLabel=a=>`${SUB(a.subject_id).code} ${SUB(a.subject_id).name} — ${SEC(a.section_id).name}`;
+function fMark(){const mine=ASG().filter(a=>a.faculty_id===myF().id);
+ if(!M.aid||!mine.some(a=>a.id==M.aid)){M.aid=mine[0]?.id||'';M.mk={}}
+ let body='<div class="msg">No classes are assigned to you yet.</div>';
+ if(M.aid){const a=ASG().find(x=>x.id==M.aid),sts=DB.students.filter(s=>s.section_id===a.section_id&&s.active),ex=DB.attendance.filter(r=>r.assign_id===a.id&&r.date===M.date),
+ old=(Date.parse(TODAY)-Date.parse(M.date))/864e5>7,lock=old&&ex.length>0,fut=M.date>TODAY;
+ sts.forEach(s=>{if(!M.mk[s.id])M.mk[s.id]=ex.find(r=>r.student_id===s.id)?.status||'P'});
+ body=(ex.length?`<div class="msg">${lock?'Attendance for this date is locked (older than 7 days). Contact the HOD or Administrator.':'Attendance already recorded for this date — you are editing it.'}</div>`:'')+(fut?'<div class="msg e">Future dates are not allowed.</div>':'')+
+ `<div class="row"><button class="b s z" onclick="allMk('P')">All present</button><button class="b s z" onclick="allMk('A')">All absent</button></div>`+
+ T(['Roll','Name','Mark'],sts.map(s=>[s.roll,esc(s.name),`<div class="tg"><button class="P ${M.mk[s.id]==='P'?'on':''}" ${lock?'disabled':''} onclick="mk(${s.id},'P')">Present</button><button class="A ${M.mk[s.id]==='A'?'on':''}" ${lock?'disabled':''} onclick="mk(${s.id},'A')">Absent</button></div>`]))+
+ `<p><button class="b" ${lock||fut||!sts.length?'disabled':''} onclick="subAtt()">${ex.length?'Update':'Submit'} attendance</button></p>`}
+ return`<div class="card"><div class="row"><label>Class & subject<select onchange="M.aid=this.value;M.mk={};render()">${mine.map(a=>`<option value="${a.id}" ${M.aid==a.id?'selected':''}>${esc(aLabel(a))}</option>`).join('')}</select></label><label>Date<input type="date" max="${TODAY}" value="${M.date}" onchange="M.date=this.value||TODAY;M.mk={};render()"></label></div>${body}</div>`}
+const mk=(i,v)=>{M.mk[i]=v;render()},allMk=v=>{Object.keys(M.mk).forEach(k=>M.mk[k]=v);render()};
+function subAtt(){const a=ASG().find(x=>x.id==M.aid);if(!a||a.faculty_id!==myF().id||M.date>TODAY||!/^\d{4}-\d{2}-\d{2}$/.test(M.date))return note('e','Invalid request.');
+ let n=0;DB.students.filter(s=>s.section_id===a.section_id&&s.active).forEach(s=>{const st=M.mk[s.id]==='A'?'A':'P',e=DB.attendance.find(r=>r.student_id===s.id&&r.assign_id===a.id&&r.date===M.date);
+  if(e)e.status=st;else{DB.attendance.push({id:++DB.n,student_id:s.id,assign_id:a.id,date:M.date,status:st})}n++});
+ save();M.mk={};note('o',`Attendance saved for ${n} students.`)}
+/* ---------- hod ---------- */
+function hOv(){const all=DB.attendance,o=calc(all),per=DB.students.filter(s=>s.active).map(s=>calc(all.filter(r=>r.student_id===s.id))),dates=[...new Set(all.map(r=>r.date))].sort().slice(-12);
+ return cards([['Active students',per.length],['Faculty',DB.faculty.filter(f=>f.active).length],['Dept. attendance',pc(o)],['Below minimum',per.filter(x=>x.st==='Shortage').length,'p']])+
+ `<div class="card"><h3>Attendance trend (daily %)</h3><div class="tr">${dates.map(d=>{const x=calc(all.filter(r=>r.date===d));return`<div><span>${x.p.toFixed(0)}</span><i style="height:${x.p}%"></i><span>${d.slice(5)}</span></div>`}).join('')}</div></div>
+ <div class="card"><h3>Classes & subjects</h3>${T(['Subject','Section','Faculty','Sessions','Attendance','Progress'],ASG().map(a=>{const rs=all.filter(r=>r.assign_id===a.id),x=calc(rs);return[esc(SUB(a.subject_id).name),SEC(a.section_id).name,esc(FAC(a.faculty_id).name),new Set(rs.map(r=>r.date)).size,pc(x),bar(x.p)]}))}</div>`}
+function hLow(){const rows=DB.students.filter(s=>s.active).map(s=>({s,...calc(DB.attendance.filter(r=>r.student_id===s.id&&inR(r,R.from,R.to)))})).filter(x=>x.st==='Shortage').sort((a,b)=>a.p-b.p);
+ return`<div class="card"><div class="row"><label>From<input type="date" value="${R.from}" onchange="R.from=this.value;render()"></label><label>To<input type="date" value="${R.to}" onchange="R.to=this.value;render()"></label></div>
+ ${T(['Roll','Name','Section','Conducted','Attended','%','Status'],rows.map(x=>[x.s.roll,esc(x.s.name),SEC(x.s.section_id).name,x.c,x.a,pc(x),bd(x.st)]))}</div>`}
+/* ---------- reports ---------- */
+function repData(){const f=me().role==='faculty'?ASG().filter(a=>a.faculty_id===myF().id):ASG(),af=f.filter(a=>(!R.sec||a.section_id==R.sec)&&(!R.sub||a.subject_id==R.sub)),ids=new Set(af.map(a=>a.id)),rs=DB.attendance.filter(r=>ids.has(r.assign_id)&&inR(r,R.from,R.to)),secs=[...new Set(af.map(a=>a.section_id))];
+ if(R.type==='student'||R.type==='pct'){let l=DB.students.filter(s=>s.active&&secs.includes(s.section_id)).map(s=>({s,...calc(rs.filter(r=>r.student_id===s.id))}));if(R.type==='pct')l.sort((a,b)=>a.p-b.p);
+  return{h:['Roll','Name','Section','Conducted','Attended','Absent','%','Status'],r:l.map(x=>[x.s.roll,x.s.name,SEC(x.s.section_id).name,x.c,x.a,x.ab,x.c?x.p.toFixed(1):'',x.st])}}
+ if(R.type==='subject')return{h:['Code','Subject','Section','Faculty','Sessions','Present','Absent','%'],r:af.map(a=>{const q=rs.filter(r=>r.assign_id===a.id),x=calc(q);return[SUB(a.subject_id).code,SUB(a.subject_id).name,SEC(a.section_id).name,FAC(a.faculty_id).name,new Set(q.map(r=>r.date)).size,x.a,x.ab,x.c?x.p.toFixed(1):'']})};
+ if(R.type==='class')return{h:['Section','Students','Sessions','Present','Absent','%'],r:secs.map(c=>{const q=rs.filter(r=>STU(r.student_id).section_id===c),x=calc(q);return[SEC(c).name,DB.students.filter(s=>s.section_id===c&&s.active).length,new Set(q.map(r=>r.assign_id+r.date)).size,x.a,x.ab,x.c?x.p.toFixed(1):'']})};
+ return{h:['Date','Sessions','Present','Absent','%'],r:[...new Set(rs.map(r=>r.date))].sort().map(d=>{const q=rs.filter(r=>r.date===d),x=calc(q);return[d,new Set(q.map(r=>r.assign_id)).size,x.a,x.ab,x.p.toFixed(1)]})}}
+function rep(){const f=me().role==='faculty'?ASG().filter(a=>a.faculty_id===myF().id):ASG(),d=repData(),op=(l,v)=>l.map(([k,t])=>`<option value="${k}" ${v==k?'selected':''}>${esc(t)}</option>`).join('');
+ const tp=[['student','Student-wise'],['subject','Subject-wise'],['class','Class-wise'],['date','Date-range'],['pct','Percentage (lowest first)']];
+ return`<div class="card"><div class="row"><label>Report<select onchange="R.type=this.value;render()">${op(tp,R.type)}</select></label>
+ <label>Class<select onchange="R.sec=this.value;render()"><option value="">All</option>${op([...new Set(f.map(a=>a.section_id))].map(i=>[i,SEC(i).name]),R.sec)}</select></label>
+ <label>Subject<select onchange="R.sub=this.value;render()"><option value="">All</option>${op([...new Set(f.map(a=>a.subject_id))].map(i=>[i,SUB(i).name]),R.sub)}</select></label>
+ <label>From<input type="date" value="${R.from}" onchange="R.from=this.value;render()"></label><label>To<input type="date" value="${R.to}" onchange="R.to=this.value;render()"></label>
+ <button class="b" onclick="csv()">⬇ Export CSV</button></div>${T(d.h,d.r.map(r=>r.map(c=>esc(c))))}</div>`}
+async function csv(){const d=repData(),q=c=>'"'+String(c).replace(/"/g,'""')+'"',t=[d.h,...d.r].map(r=>r.map(q).join(',')).join('\n');
+ if(!DL)return note('e','Download is not available in this view.');
+ try{await DL.save({filename:`sams-${R.type}-report-${TODAY}.csv`,data:new Blob([t],{type:'text/csv'})});note('o','CSV ready.')}catch(e){if(e&&e.code==='declined')return;note('e','Could not save the file.')}}
+/* ---------- admin ---------- */
+function form(title,fs,cb){window._cb=cb;window._fs=fs;MODAL=`<div class="mod"><div><h3 style="margin:0">${esc(title)}</h3><div id="fm">${fs.map(f=>`<label>${f.l}${f.o?`<select id="f_${f.k}">${f.o.map(([v,t])=>`<option value="${esc(v)}" ${f.v==v?'selected':''}>${esc(t)}</option>`).join('')}</select>`:`<input id="f_${f.k}" type="${f.t||'text'}" value="${esc(f.v??'')}">`}</label>`).join('')}</div>
+ <p id="fe" class="msg e" style="display:none"></p><p style="display:flex;gap:8px;justify-content:flex-end"><button class="b s" onclick="MODAL='';render()">Cancel</button><button class="b" onclick="fsub()">Save</button></p></div></div>`;render()}
+function fsub(){const o={};window._fs.forEach(f=>o[f.k]=$('#f_'+f.k).value.trim());const e=window._cb(o);if(e){const x=$('#fe');x.textContent=e;x.style.display='block';return}save();MODAL='';note('o','Saved.')}
+const reqd=o=>Object.values(o).some(v=>!v)?'All fields are required.':null,mail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+async function mkUser(u,p,r){const salt=Math.random().toString(36).slice(2),x={id:++DB.n,username:u,salt,hash:await H(salt+p),role:r,active:1};DB.users.push(x);return x.id}
+const secOpts=()=>DB.sections.map(s=>[s.id,s.name]);
+function stuForm(s){form(s?'Edit student':'Add student',[{k:'roll',l:'Roll number',v:s?.roll},{k:'name',l:'Full name',v:s?.name},{k:'email',l:'Email',t:'email',v:s?.email},{k:'sec',l:'Section',o:secOpts(),v:s?.section_id}],o=>{
+ const er=reqd(o)||(!mail(o.email)?'Invalid email.':!/^[A-Za-z0-9-]{3,15}$/.test(o.roll)?'Roll must be 3–15 letters/digits.':!/^[A-Za-z .'-]{2,60}$/.test(o.name)?'Invalid name.':null);if(er)return er;
+ if(DB.students.some(x=>x.roll===o.roll&&x!==s))return'Roll number already exists.';
+ if(s){Object.assign(s,{roll:o.roll,name:o.name,email:o.email,section_id:+o.sec});return null}
+ mkUser(o.roll,'student123','student').then(uid=>{DB.students.push({id:++DB.n,user_id:uid,roll:o.roll,name:o.name,email:o.email,section_id:+o.sec,active:1});save();render()});return null})}
+const toggle=(t,id)=>{const x=DB[t].find(y=>y.id===id);x.active=x.active?0:1;const u=DB.users.find(y=>y.id===x.user_id);if(u)u.active=x.active;save();note('o','Status updated.')};
+function aDash(){return cards([['Students',DB.students.filter(s=>s.active).length],['Faculty',DB.faculty.filter(f=>f.active).length],['Subjects',DB.subjects.length],['Sections',DB.sections.length],['Min. attendance',DB.settings.min+'%','p']])+
+ `<div class="card"><h3>Class-wise attendance</h3>${T(['Section','Attendance','Progress'],DB.sections.map(c=>{const x=calc(DB.attendance.filter(r=>STU(r.student_id).section_id===c.id));return[c.name,pc(x),bar(x.p)]}))}</div>`}
+function aStu(){const q=SQ.q.toLowerCase(),l=DB.students.filter(s=>!q||(s.name+s.roll+s.email).toLowerCase().includes(q));
+ return`<div class="card"><div class="row"><label>Search<input id="sq" value="${esc(SQ.q)}" oninput="SQ.q=this.value;render();const i=$('#sq');i.focus();i.setSelectionRange(99,99)" placeholder="Name or roll"></label><button class="b" onclick="stuForm()">+ Add student</button></div>
+ ${T(['Roll','Name','Email','Section','Status',''],l.map(s=>[s.roll,esc(s.name),esc(s.email),SEC(s.section_id).name,`<span class="bg ${s.active?'P':'A'}">${s.active?'Active':'Inactive'}</span>`,`<button class="b s z" onclick="stuForm(STU(${s.id}))">Edit</button> <button class="b ${s.active?'d':'s'} z" onclick="toggle('students',${s.id})">${s.active?'Deactivate':'Activate'}</button>`]))}<p style="color:var(--mu);font-size:12px">New students get the default password “student123”.</p></div>`}
+function facForm(f){form(f?'Edit faculty':'Add faculty',[{k:'name',l:'Name',v:f?.name},{k:'dept',l:'Department',v:f?.dept||'CSE'},...(f?[]:[{k:'un',l:'Username'}])],o=>{
+ const er=reqd(o)||(!/^[A-Za-z .'-]{2,60}$/.test(o.name)?'Invalid name.':null);if(er)return er;
+ if(f){f.name=o.name;f.dept=o.dept;return null}
+ if(!/^[a-z0-9_]{3,20}$/.test(o.un)||DB.users.some(u=>u.username===o.un))return'Username must be 3–20 chars [a-z0-9_] and unique.';
+ mkUser(o.un,'faculty123','faculty').then(uid=>{DB.faculty.push({id:++DB.n,user_id:uid,name:o.name,dept:o.dept,active:1});save();render()});return null})}
+function aFac(){return`<div class="card"><div class="row"><button class="b" onclick="facForm()">+ Add faculty</button></div>${T(['Name','Dept','Username','Status',''],DB.faculty.map(f=>[esc(f.name),esc(f.dept),DB.users.find(u=>u.id===f.user_id).username,f.active?'Active':'Inactive',`<button class="b s z" onclick="facForm(FAC(${f.id}))">Edit</button> <button class="b ${f.active?'d':'s'} z" onclick="toggle('faculty',${f.id})">${f.active?'Deactivate':'Activate'}</button>`]))}<p style="color:var(--mu);font-size:12px">New faculty get the default password “faculty123”.</p></div>`}
+function subForm(s){form(s?'Edit subject':'Add subject',[{k:'code',l:'Subject code',v:s?.code},{k:'name',l:'Subject name',v:s?.name}],o=>{o.code=o.code.toUpperCase();const er=reqd(o)||(!/^[A-Z0-9]{3,10}$/.test(o.code)?'Code must be 3–10 letters/digits.':null);if(er)return er;
+ if(DB.subjects.some(x=>x.code===o.code&&x!==s))return'Subject code already exists.';if(s)Object.assign(s,o);else DB.subjects.push({id:++DB.n,...o});return null})}
+function aSub(){return`<div class="card"><div class="row"><button class="b" onclick="subForm()">+ Add subject</button></div>${T(['Code','Name',''],DB.subjects.map(s=>[s.code,esc(s.name),`<button class="b s z" onclick="subForm(SUB(${s.id}))">Edit</button>`]))}</div>`}
+function secForm(s){form(s?'Edit section':'Add section',[{k:'name',l:'Section name (e.g. CSE-C)',v:s?.name},{k:'year',l:'Year / semester',v:s?.year||'2nd Year'}],o=>{const er=reqd(o)||(o.name.length>20?'Name too long.':null);if(er)return er;
+ if(DB.sections.some(x=>x.name===o.name&&x!==s))return'Section already exists.';if(s)Object.assign(s,o);else DB.sections.push({id:++DB.n,...o});return null})}
+function aSec(){return`<div class="card"><div class="row"><button class="b" onclick="secForm()">+ Add section</button></div>${T(['Section','Year','Students',''],DB.sections.map(s=>[s.name,esc(s.year),DB.students.filter(x=>x.section_id===s.id&&x.active).length,`<button class="b s z" onclick="secForm(SEC(${s.id}))">Edit</button>`]))}</div>`}
+function asgForm(){form('Assign faculty',[{k:'f',l:'Faculty',o:DB.faculty.filter(f=>f.active).map(f=>[f.id,f.name])},{k:'s',l:'Subject',o:DB.subjects.map(s=>[s.id,s.code+' '+s.name])},{k:'c',l:'Section',o:secOpts()}],o=>{
+ if(Object.values(o).some(v=>!v))return'Create faculty, subjects and sections first.';if(DB.assignments.some(a=>a.subject_id==o.s&&a.section_id==o.c))return'That subject already has a faculty for this section.';
+ DB.assignments.push({id:++DB.n,faculty_id:+o.f,subject_id:+o.s,section_id:+o.c});return null})}
+function delAsg(id){if(DB.attendance.some(r=>r.assign_id===id))return note('e','Cannot remove: attendance exists for this assignment.');DB.assignments=DB.assignments.filter(a=>a.id!==id);save();note('o','Assignment removed.')}
+function aAsg(){return`<div class="card"><div class="row"><button class="b" onclick="asgForm()">+ New assignment</button></div>${T(['Faculty','Subject','Section',''],ASG().map(a=>[esc(FAC(a.faculty_id).name),esc(SUB(a.subject_id).code+' '+SUB(a.subject_id).name),SEC(a.section_id).name,`<button class="b d z" onclick="delAsg(${a.id})">Remove</button>`]))}</div>`}
+function aSet(){return`<div class="card"><h3>Minimum attendance</h3><div class="row"><label>Percentage (1–100)<input id="mn" type="number" min="1" max="100" value="${DB.settings.min}"></label><button class="b" onclick="setMin()">Save</button></div></div>`}
+function setMin(){const v=Number($('#mn').value);if(!Number.isFinite(v)||v<1||v>100)return note('e','Enter a number between 1 and 100.');DB.settings.min=v;save();note('o','Minimum attendance updated.')}
+function reset(){if(confirm('Reset all demo data?')){try{localStorage.removeItem('sams_db')}catch(e){}init(true)}}
+const VIEWS={student:{dash:sDash,profile:sProfile,hist:sHist},faculty:{mark:fMark,rep},hod:{ov:hOv,low:hLow,rep},admin:{dash:aDash,stu:aStu,fac:aFac,sub:aSub,sec:aSec,asg:aAsg,set:aSet,rep}};
+async function init(force){try{if(!force){const t=localStorage.getItem('sams_db');if(t){DB=JSON.parse(t);if(!DB.users||!DB.settings)DB=null}}}catch(e){DB=null}
+ try{if(!DB){DB=await seed();save()}render()}catch(e){document.getElementById('app').innerHTML='<div class="lg"><div class="card"><b>Startup error</b><p>'+esc(e&&e.message||e)+'</p></div></div>'}
+ try{if(window.claude)DL=await claude.use('downloads')}catch(e){}}
+init();
+</script></body></html>
